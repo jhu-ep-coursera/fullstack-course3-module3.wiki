@@ -6,6 +6,7 @@
 
 - [Q: How to fix the "ExecJS::ProgramError"? Also why is PUT/DELETE requests no longer working?](#q-how-to-fix-the-execjsprogramerror-also-why-is-putdelete-requests-no-longer-working)
 - [Q: What is aggregate().pipeline method?](#q-what-is-aggregatepipeline-method)
+- [Q: I have HTTP response code 422 during some tests from web_registration_spec.rb execution. What should I do with it?](#q-i-have-http-response-code-422-during-some-tests-from-web_registration_specrb-execution-what-should-i-do-with-it)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -54,5 +55,32 @@ That is the "pipeline" and you can access that array of hashes{} after executing
 ```
 
 Feel free to work with the array before passing to aggregate([]) or the array after calling aggregate([]) using the .pipline getter.
+
+[Back To Top](#table-of-contents)
+
+### Q: I have HTTP response code 422 during some tests from web_registration_spec.rb execution. What should I do with it?
+
+**A:** Some students experience getting HTTP response code 422 during tests from `web_registration_spec.rb` execution.
+You can see something like this in your console:
+```
+>     Failure/Error: expect(page.status_code).to be < 400
+>        expected: < 400
+>             got:   422
+>      # ./spec/web_registration_spec.rb:41:in `block (3 levels) in <top (required)>'
+>      # ./spec/web_registration_spec.rb:17:in `block (2 levels) in <top (required)>'
+
+>     Finished in 0.55082 seconds (files took 2.74 seconds to load)
+>     1 example, 1 failure
+
+>     Failed examples:
+
+>     rspec ./spec/web_registration_spec.rb:35 # Module #3 Web Racer/Race Registration 
+>     rq02 racer#create_entry route will create a registration in the db
+```
+Adding following to your application controller will fix this error:
+```
+>     # app/controllers/application_controller.rb
+>     protect_from_forgery with: :null_session
+```
 
 [Back To Top](#table-of-contents)
